@@ -52,7 +52,7 @@ class MicrosoftGraphTransport extends AbstractTransport
                     );
                 }
             }
-            
+
             $this->validateSender($message, $email);
 
             $this->validateRecipients($message, $email);
