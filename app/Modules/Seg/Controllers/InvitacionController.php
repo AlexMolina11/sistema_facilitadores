@@ -347,13 +347,33 @@ class InvitacionController extends Controller
     public function sendEmail(
         Invitacion $invitacion
     ): RedirectResponse {
-        $this->invitacionService->enviarCorreo(
-            $invitacion
-        );
+        try {
+            $this->invitacionService->enviarCorreo(
+                $invitacion
+            );
 
-        return back()->with(
-            'success',
-            'La invitación fue enviada correctamente por correo electrónico.'
-        );
+            return back()->with(
+                'success',
+                'La solicitud de envío de la invitación fue procesada correctamente.'
+            );
+
+        } catch (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $e) {
+
+            \Illuminate\Support\Facades\Log::error(
+                'Error en el servicio de correo al enviar invitación de consultor.',
+                [
+                    'invitacion_id' => $invitacion->id_invitacion,
+                    'usuario_id' => auth()->id(),
+                    'tipo_error' => get_class($e),
+                    'codigo_error' => $e->getCode(),
+                ]
+            );
+
+            return back()->with(
+                'error',
+                'No fue posible enviar la invitación por correo electrónico. '
+                . 'Por favor, intentá nuevamente más tarde o contactá a soporte técnico.'
+            );
+        }
     }
 }

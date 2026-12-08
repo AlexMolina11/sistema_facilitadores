@@ -74,9 +74,26 @@ class PasswordResetController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        $status = Password::sendResetLink([
-            'email' => $request->email,
-        ]);
+        try {
+            $status = Password::sendResetLink([
+                'email' => $request->email,
+            ]);
+
+        } catch (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $e) {
+
+            \Illuminate\Support\Facades\Log::error(
+                'Error en el servicio de correo al procesar recuperación de contraseña.',
+                [
+                    'tipo_error' => get_class($e),
+                    'codigo_error' => $e->getCode(),
+                ]
+            );
+
+            return back()->with(
+                'status',
+                'Si el correo ingresado pertenece a una cuenta activa, recibirás un enlace para restablecer tu contraseña.'
+            );
+        }
 
         /*
         |--------------------------------------------------------------------------

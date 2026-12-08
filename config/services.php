@@ -28,6 +28,20 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'microsoft_graph' => [
+        'tenant_id' => env('MICROSOFT_GRAPH_TENANT_ID'),
+        'client_id' => env('MICROSOFT_GRAPH_CLIENT_ID'),
+        'sender' => env('MICROSOFT_GRAPH_SENDER'),
+
+        'certificate_path' => env('MICROSOFT_GRAPH_CERTIFICATE_PATH'),
+        'private_key_path' => env('MICROSOFT_GRAPH_PRIVATE_KEY_PATH'),
+
+        'connect_timeout' => (int) env('MICROSOFT_GRAPH_CONNECT_TIMEOUT', 10),
+        'timeout' => (int) env('MICROSOFT_GRAPH_TIMEOUT', 30),
+
+        'token_refresh_buffer' => 300,
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
